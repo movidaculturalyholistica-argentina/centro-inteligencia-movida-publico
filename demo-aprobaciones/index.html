@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CECH · Aprobaciones | MOVIDA</title>
+<style>
+:root{--navy:#173c62;--deep:#102f49;--teal:#3c8177;--cream:#f4eee5;--gold:#d6a66a;--ink:#243746;--muted:#71808b;--line:#e4e8e9;--white:#fff;--bg:#f5f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(115deg,var(--deep),var(--navy));color:white;padding:26px max(22px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.13em;font-weight:800}.brand span{display:block;color:#d9e6e8;font-size:11px;letter-spacing:.08em;margin-top:5px;font-weight:500}
+.pill{border:1px solid #ffffff55;border-radius:99px;padding:7px 12px;font-size:12px;color:#f7e9d6}
+main{max-width:1180px;margin:28px auto;padding:0 20px}.eyebrow{color:var(--teal);font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;color:var(--deep);margin:7px 0 8px}.sub{color:var(--muted);margin:0 0 22px}
+.notice{background:#fff8ed;border:1px solid #ead7b8;border-left:4px solid var(--gold);padding:13px 16px;border-radius:10px;color:#654d2d;margin:18px 0 24px;font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px #193b4b08}.metric{padding:17px}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:28px;color:var(--deep);margin-top:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:18px;align-items:start}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:16px;margin:0;color:var(--deep)}.panel-body{padding:8px 18px 16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.filter{border:1px solid var(--line);background:#fff;color:#50616b;border-radius:99px;padding:7px 11px;font-size:12px;cursor:pointer}.filter.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+.request{padding:16px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:12px}.request:last-child{border:0}.request h3{font-size:14px;margin:0 0 5px;color:var(--deep)}.meta{font-size:12px;color:var(--muted)}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.tag{font-size:11px;border-radius:6px;padding:4px 8px;background:#edf3f3;color:#42615e}.tag.warn{background:#fff2df;color:#8a5b1c}.tag.high{background:#fbeaea;color:#9b4141}.open{align-self:center;border:1px solid #d8e2e3;background:white;color:var(--navy);padding:8px 11px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
+.detail{padding:18px 20px}.detail h2{font-size:17px;color:var(--deep);margin:0 0 5px}.detail .muted{font-size:12px;color:var(--muted)}.detail dl{display:grid;grid-template-columns:100px 1fr;gap:8px 12px;font-size:13px;margin:18px 0}.detail dt{color:var(--muted)}.detail dd{margin:0;font-weight:600}.rule{height:1px;background:var(--line);margin:16px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action{border:0;border-radius:9px;padding:10px;font-weight:700;cursor:pointer;font-size:12px}.approve{background:var(--teal);color:white}.changes{background:#fff2df;color:#835719}.reject{background:#fbeaea;color:#9b4141}.pending{background:#edf1f3;color:#50616b}.result{font-size:12px;color:var(--teal);font-weight:700;margin-top:12px;min-height:18px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:26px 12px 34px}footer strong{color:var(--navy)}
+@media(max-width:780px){.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.detail{min-height:260px}}@media(max-width:420px){.metrics{gap:8px}.metric{padding:13px}.metric strong{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="brand">MOVIDA CULTURAL Y HOLÍSTICA<span>CECH · CENTRO DE INTELIGENCIA Y COORDINACIÓN</span></div><div class="pill">PRESIDENCIA 11 · VISTA DE DEMOSTRACIÓN</div></header>
+<main>
+<div class="eyebrow">Gobierno y supervisión</div>
+<h1>Bandeja de aprobaciones</h1>
+<p class="sub">Revisá qué proponen los agentes, evaluá el impacto y conservá el control de cada decisión.</p>
+<div class="notice"><strong>Prototipo demostrativo.</strong> Los casos son ficticios. Las decisiones que pruebes solo cambian esta vista mientras la página está abierta: no se guardan ni ejecutan acciones reales. No está conectado a n8n, APIs ni sistemas productivos.</div>
+<section class="metrics" aria-label="Resumen de solicitudes">
+<div class="metric"><small>Pendientes de aprobación</small><strong id="count-pending">3</strong></div>
+<div class="metric"><small>Requieren cambios</small><strong id="count-changes">1</strong></div>
+<div class="metric"><small>Bloqueadas</small><strong id="count-blocked">1</strong></div>
+<div class="metric"><small>Aprobadas · sin ejecutar</small><strong id="count-approved">1</strong></div>
+</section>
+<div class="layout">
+<section class="panel">
+<div class="panel-head"><h2>Solicitudes recibidas</h2><span class="meta">Datos ficticios</span></div>
+<div class="panel-body"><div class="filters" id="filters">
+<button class="filter active" data-filter="Todas">Todas</button><button class="filter" data-filter="Pendiente">Pendientes</button><button class="filter" data-filter="Cambios">Cambios</button><button class="filter" data-filter="Bloqueada">Bloqueadas</button><button class="filter" data-filter="Aprobada">Aprobadas</button>
+</div><div id="requests"></div></div>
+</section>
+<aside class="panel">
+<div class="panel-head"><h2>Detalle de solicitud</h2><span class="meta">Revisión</span></div>
+<div class="detail" id="detail"><div class="eyebrow">Seleccioná una solicitud</div><p class="muted">La ficha mostrará el origen, destino, alcance, riesgo y decisión disponible.</p></div>
+</aside>
+</div>
+</main>
+<footer><strong>MOVIDA CULTURAL Y HOLÍSTICA</strong><br>Ecosistema cultural y holístico nacido en Argentina con proyección latinoamericana.<br><strong>Desarrollado por CECH</strong></footer>
+<script>
+const items=[
+{id:"APR-001",title:"Revisar campaña de bienvenida",unit:"Comunidad · Email",agent:"Agente de Comunidad",risk:"Nivel C · Sensible",status:"Pendiente",target:"Audiencia de prueba en Brevo",scope:"1 borrador · sin envío",reason:"Solicita autorización para preparar una campaña de bienvenida. El envío real permanece deshabilitado.",impact:"Comunicación externa; requiere revisar consentimiento, segmento y contenido final.",date:"08/12/2026"},
+{id:"APR-002",title:"Propuesta de calendario de YouTube",unit:"YouTube",agent:"Agente Estratega YouTube",risk:"Nivel A · Bajo",status:"Cambios",target:"Calendario editorial interno",scope:"4 propuestas de contenido",reason:"El agente propone cuatro temas y sus objetivos para revisión editorial.",impact:"No publica ni modifica el canal. Falta completar el objetivo medible de dos piezas.",date:"08/12/2026"},
+{id:"APR-003",title:"Importar contactos a Movida Gestión",unit:"Movida Gestión",agent:"Agente de Contactos",risk:"Nivel D · Bloqueada",status:"Bloqueada",target:"Base central de contactos",scope:"Datos personales · volumen por verificar",reason:"La persistencia de la base y los respaldos deben verificarse antes de cualquier importación.",impact:"Riesgo de pérdida, duplicación o tratamiento sin consentimiento verificable.",date:"08/12/2026"},
+{id:"APR-004",title:"Borrador de descripción para video",unit:"YouTube",agent:"Agente de Contenidos",risk:"Nivel B · Externa",status:"Aprobada",target:"Borrador de metadatos del video",scope:"1 título + 1 descripción",reason:"Texto de ejemplo revisado en esta simulación.",impact:"La aprobación solo cubre este borrador ficticio; no se publicó nada.",date:"07/12/2026"},
+{id:"APR-005",title:"Actualizar ficha interna de proyecto",unit:"CECH",agent:"Agente Documental",risk:"Nivel A · Bajo",status:"Pendiente",target:"Documentación interna",scope:"1 documento",reason:"Actualización de una ficha de proyecto con datos no sensibles.",impact:"Cambio documental interno; no modifica servicios productivos.",date:"08/12/2026"},
+{id:"APR-006",title:"Preparar propuesta de colaboración",unit:"Red Semilla Latinoamerica",agent:"Agente de Alianzas",risk:"Nivel B · Externa",status:"Pendiente",target:"Borrador para revisión de Presidencia 11",scope:"1 propuesta sin enviar",reason:"Preparar un borrador comercial para revisión, sin contactar a terceros.",impact:"No hay envío ni compromiso hasta contar con aprobación específica.",date:"08/12/2026"}
+];
+let selected=items[0].id, filter="Todas";
+const $=id=>document.getElementById(id);
+function render(){
+$("requests").innerHTML=items.filter(x=>filter==="Todas"||x.status===filter).map(x=>`<article class="request"><div><h3>${x.title}</h3><div class="meta">${x.id} · ${x.unit} · ${x.date}</div><div class="tags"><span class="tag ${x.risk.startsWith("Nivel D")?"high":x.risk.startsWith("Nivel C")?"warn":""}">${x.risk}</span><span class="tag">${x.status}</span></div></div><button class="open" data-open="${x.id}">Ver ficha</button></article>`).join("")||'<p class="meta">No hay solicitudes en este filtro.</p>';
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.open)));
+$("count-pending").textContent=items.filter(x=>x.status==="Pendiente").length;
+$("count-changes").textContent=items.filter(x=>x.status==="Cambios").length;
+$("count-blocked").textContent=items.filter(x=>x.status==="Bloqueada").length;
+$("count-approved").textContent=items.filter(x=>x.status==="Aprobada").length;
+}
+function show(id){
+selected=id;const x=items.find(v=>v.id===id);if(!x)return;
+const blocked=x.status==="Bloqueada";
+$("detail").innerHTML=`<div class="eyebrow">${x.id} · ${x.status}</div><h2>${x.title}</h2><div class="muted">${x.agent} · ${x.unit}</div><dl><dt>Riesgo</dt><dd>${x.risk}</dd><dt>Destino</dt><dd>${x.target}</dd><dt>Alcance</dt><dd>${x.scope}</dd><dt>Fecha</dt><dd>${x.date}</dd><dt>Motivo</dt><dd>${x.reason}</dd><dt>Impacto</dt><dd>${x.impact}</dd></dl><div class="rule"></div><div class="meta">${blocked?"Esta solicitud no admite aprobación ordinaria. Primero debe resolverse el bloqueo.":"Decisión de demostración · no ejecuta acciones reales."}</div><div class="actions"><button class="action approve" id="demo-approve" ${blocked||x.status==="Aprobada"?"disabled":""}>Aprobar</button><button class="action changes" id="demo-changes" ${blocked?"disabled":""}>Pedir cambios</button><button class="action reject" id="demo-reject" ${blocked?"disabled":""}>Rechazar</button><button class="action pending" id="demo-pending" ${blocked?"disabled":""}>Dejar pendiente</button></div><div class="result" id="result">${blocked?"Bloqueo preventivo activo.":x.status==="Aprobada"?"Aprobada en la simulación; no ejecutada.":""}</div>`;
+const update=(status,msg)=>{x.status=status;render();show(id);$("result").textContent=msg;};
+$("demo-approve")?.addEventListener("click",()=>update("Aprobada","Aprobada en esta demostración. No se ejecutó ninguna acción."));
+$("demo-changes")?.addEventListener("click",()=>update("Cambios","Se solicitó una corrección en esta demostración."));
+$("demo-reject")?.addEventListener("click",()=>update("Rechazada","Rechazada en esta demostración."));
+$("demo-pending")?.addEventListener("click",()=>update("Pendiente","La solicitud quedó pendiente en esta demostración."));
+}
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(v=>v.classList.toggle("active",v===b));render();}));
+render();show(selected);
+</script>
+</body>
+</html>
